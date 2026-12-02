@@ -30,5 +30,3 @@ source install/setup.bash
 colcon test --packages-select lab4_testing --event-handlers console_direct+
 colcon test-result --verbose
 ```
-
-Документація: [GoogleTest](https://github.com/google/googletest), [rtest](https://github.com/Beam-and-Spyrosoft/rtest).
