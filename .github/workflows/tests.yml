@@ -1,0 +1,19 @@
+name: ROS 2 tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t ros2-lab4 .
+      - name: Build and test
+        run: |
+          docker run --rm -v "$PWD:/ros2_lab4" ros2-lab4 bash -lc '
+            source /opt/ros/lyrical/setup.bash &&
+            colcon build --packages-select lab4_testing --cmake-args -DBUILD_TESTING=ON &&
+            source install/setup.bash &&
+            colcon test --packages-select lab4_testing --event-handlers console_direct+ &&
+            colcon test-result --verbose'
